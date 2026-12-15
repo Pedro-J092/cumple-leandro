@@ -60,7 +60,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 95px; /* Espacio extra abajo para que Plim Plim salte sin tapar botones */
+      padding-bottom: 95px;
       animation: entranceZoom 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -177,6 +177,24 @@
 
     .time-lbl { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
 
+    /* Pregunta "¿Podrás asistir?" encima del botón */
+    .rsvp-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 2px dashed #c59b5f;
+    }
+
+    .rsvp-question {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #4e342e;
+      letter-spacing: 0.3px;
+    }
+
     .btn-link {
       display: flex;
       align-items: center;
@@ -201,9 +219,7 @@
       50% { transform: scale(1.03); }
     }
 
-    /* =======================================================
-       PERSONAJE PLIM PLIM SALTANDO POR LA PANTALLA
-    ======================================================= */
+    /* Personaje Plim Plim saltando por la pantalla */
     .plim-jumper-track {
       position: fixed;
       bottom: 12px;
@@ -222,12 +238,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      pointer-events: auto; /* Permite tocarlo para tirar confeti */
+      pointer-events: auto;
       cursor: pointer;
       animation: patrolScreen 11s ease-in-out infinite;
     }
 
-    /* Movimiento de lado a lado por la pantalla */
     @keyframes patrolScreen {
       0%   { left: 6%;  transform: scaleX(1); }
       45%  { left: 74%; transform: scaleX(1); }
@@ -236,7 +251,6 @@
       100% { left: 6%;  transform: scaleX(1); }
     }
 
-    /* Salto alegre con física de rebote */
     .plim-body {
       width: 76px;
       height: 86px;
@@ -252,7 +266,6 @@
       100% { transform: translateY(0) scale(1.06, 0.92); }
     }
 
-    /* Sombra en el piso que se achica al saltar */
     .plim-shadow {
       width: 48px;
       height: 10px;
@@ -293,7 +306,6 @@
   <div class="plim-jumper-track">
     <div class="plim-runner" onclick="launchConfetti(event)" title="¡Tócame!">
       <div class="plim-body" id="plimCharacter">
-        <!-- Si subes plimplim.png se mostrará tu imagen; si no, muestra el personaje animado integrado -->
         <img 
           src="plimplim.png" 
           alt="Plim Plim" 
@@ -301,40 +313,30 @@
           onerror="this.style.display='none'; document.getElementById('plimFallback').style.display='block';"
         />
         <svg id="plimFallback" style="display:none; width:100%; height:100%;" viewBox="0 0 120 135">
-          <!-- Sombrero Safari -->
           <ellipse cx="60" cy="34" rx="42" ry="11" fill="#c5a467" stroke="#6d4c41" stroke-width="3"/>
           <path d="M32 34 C32 14, 88 14, 88 34 Z" fill="#d7ba82" stroke="#6d4c41" stroke-width="3"/>
           <rect x="33" y="27" width="54" height="6" rx="3" fill="#43a047"/>
-          <!-- Cabello azul rizado -->
           <circle cx="28" cy="48" r="14" fill="#1e88e5"/>
           <circle cx="92" cy="48" r="14" fill="#1e88e5"/>
           <circle cx="24" cy="60" r="11" fill="#1e88e5"/>
           <circle cx="96" cy="60" r="11" fill="#1e88e5"/>
-          <!-- Carita -->
           <circle cx="60" cy="56" r="28" fill="#ffe0bd" stroke="#6d4c41" stroke-width="2.5"/>
-          <!-- Ojos -->
           <circle cx="50" cy="51" r="4.5" fill="#212121"/>
           <circle cx="70" cy="51" r="4.5" fill="#212121"/>
           <circle cx="51.5" cy="49.5" r="1.5" fill="#ffffff"/>
           <circle cx="71.5" cy="49.5" r="1.5" fill="#ffffff"/>
-          <!-- Mejillas -->
           <circle cx="42" cy="60" r="5" fill="#ff8a80" opacity="0.7"/>
           <circle cx="78" cy="60" r="5" fill="#ff8a80" opacity="0.7"/>
-          <!-- Nariz roja -->
           <circle cx="60" cy="58" r="6.5" fill="#e53935"/>
           <circle cx="58" cy="56" r="2" fill="#ffcdd2"/>
-          <!-- Sonrisa -->
           <path d="M48 67 Q60 78 72 67" fill="none" stroke="#5d4037" stroke-width="3" stroke-linecap="round"/>
-          <!-- Trajecito azul con corazón rojo -->
           <path d="M36 86 Q60 80 84 86 L90 116 L30 116 Z" fill="#1e88e5" stroke="#1565c0" stroke-width="2.5"/>
           <circle cx="60" cy="100" r="10" fill="#ffffff"/>
           <path d="M60 106 C53 100, 53 93, 60 97 C67 93, 67 100, 60 106 Z" fill="#e53935"/>
-          <!-- Brazos arriba celebrando -->
           <path d="M35 90 Q18 76 22 65" fill="none" stroke="#1e88e5" stroke-width="9" stroke-linecap="round"/>
           <circle cx="22" cy="64" r="5.5" fill="#ffe0bd"/>
           <path d="M85 90 Q102 76 98 65" fill="none" stroke="#1e88e5" stroke-width="9" stroke-linecap="round"/>
           <circle cx="98" cy="64" r="5.5" fill="#ffe0bd"/>
-          <!-- Zapatitos -->
           <ellipse cx="46" cy="121" rx="11" ry="6" fill="#fbc02d" stroke="#f57f17" stroke-width="2"/>
           <ellipse cx="74" cy="121" rx="11" ry="6" fill="#fbc02d" stroke="#f57f17" stroke-width="2"/>
         </svg>
@@ -394,20 +396,23 @@
         📍 Cómo llegar (Google Maps)
       </a>
 
-      <a 
-        href="https://wa.me/595972278062?text=%C2%A1Hola!%20Confirmo%20nuestra%20asistencia%20al%20primer%20a%C3%B1ito%20de%20Leandro%20el%2026%20de%20diciembre.%20%F0%9F%A6%81%F0%9F%8E%89" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="btn-link btn-whatsapp"
-        onclick="launchConfetti(event)"
-      >
-        💬 Confirmar asistencia por WhatsApp
-      </a>
+      <!-- Pregunta y Botón de Confirmación -->
+      <div class="rsvp-section">
+        <p class="rsvp-question">🎉 ¿Podrás asistir?</p>
+        <a 
+          href="https://wa.me/595972278062?text=%C2%A1Hola!%20Confirmo%20nuestra%20asistencia%20al%20primer%20a%C3%B1ito%20de%20Leandro%20el%2026%20de%20diciembre.%20%F0%9F%A6%81%F0%9F%8E%89" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="btn-link btn-whatsapp"
+          onclick="launchConfetti(event)"
+        >
+          💬 Confirmar asistencia
+        </a>
+      </div>
     </div>
   </div>
 
   <script>
-    // 1. Hojas y destellos flotantes
     const floatingLayer = document.getElementById('floatingLayer');
     const icons = ['🍃', '🌿', '✨', '🎈'];
     for (let i = 0; i < 14; i++) {
@@ -421,7 +426,6 @@
       floatingLayer.appendChild(el);
     }
 
-    // 2. Confeti multicolor al tocar botones o al personaje
     function launchConfetti(e) {
       const colors = ['#1e88e5', '#e53935', '#fbc02d', '#43a047', '#ff7043'];
       const x = e.clientX || (e.touches && e.touches[0].clientX) || window.innerWidth / 2;
@@ -442,7 +446,6 @@
       }
     }
 
-    // 3. Control del Reproductor de Música
     const audio = document.getElementById('bgMusic');
     const icon = document.getElementById('musicIcon');
     const text = document.getElementById('musicText');
@@ -465,7 +468,6 @@
       playing = !playing;
     }
 
-    // 4. Cuenta regresiva al 26 de diciembre de 2026 a las 17:00 hs (Paraguay UTC-3)
     const targetDate = new Date('2026-12-26T17:00:00-03:00').getTime();
 
     function updateTimer() {
