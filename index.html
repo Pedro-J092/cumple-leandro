@@ -4,25 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>¡1er Añito de Leandro! | Plim Plim Safari</title>
-  <!-- Fuentes alegres estilo infantil -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
   
   <style>
-    :root {
-      --verde-selva: #2e7d32;
-      --verde-claro: #558b2f;
-      --verde-hoja: #7cb342;
-      --madera-clara: #f7e9c6;
-      --madera-borde: #c59b5f;
-      --texto-cafe: #4e342e;
-      --rojo-plim: #e53935;
-      --azul-plim: #1e88e5;
-      --amarillo-plim: #fbc02d;
-      --whatsapp: #25d366;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -31,128 +17,57 @@
 
     body {
       font-family: 'Nunito', sans-serif;
-      background: radial-gradient(circle at top, #689f38 0%, #2e7d32 60%, #1b5e20 100%);
-      color: var(--texto-cafe);
+      background-color: #1b4d20;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 16px;
-      overflow-x: hidden;
+      padding: 10px;
     }
 
-    /* Hojas decorativas en las esquinas */
-    .foliage-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: 
-        radial-gradient(circle at 0% 0%, rgba(139, 195, 74, 0.35) 0%, transparent 35%),
-        radial-gradient(circle at 100% 0%, rgba(255, 235, 59, 0.25) 0%, transparent 35%),
-        radial-gradient(circle at 0% 100%, rgba(76, 175, 80, 0.35) 0%, transparent 35%),
-        radial-gradient(circle at 100% 100%, rgba(139, 195, 74, 0.35) 0%, transparent 35%);
-      z-index: 0;
-    }
-
-    /* Contenedor principal tipo tarjeta de madera Safari */
-    .invitation-card {
-      position: relative;
-      z-index: 1;
+    /* Contenedor centrado tamaño celular */
+    .phone-wrapper {
       width: 100%;
-      max-width: 460px;
-      background: linear-gradient(180deg, #fbf1d6 0%, #f3dfae 100%);
-      border: 6px solid #8d6e63;
-      border-radius: 32px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 4px #e6c68a;
-      padding: 24px 20px 30px;
-      text-align: center;
-      overflow: hidden;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
     }
 
-    /* Vetas sutiles de madera en el fondo */
-    .invitation-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: repeating-linear-gradient(
-        0deg,
-        rgba(141, 110, 99, 0.04) 0px,
-        rgba(141, 110, 99, 0.04) 2px,
-        transparent 2px,
-        transparent 14px
-      );
-      pointer-events: none;
-    }
-
-    /* Banner superior Plim Plim */
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #ffffff;
-      padding: 6px 18px;
-      border-radius: 999px;
-      border: 3px solid var(--azul-plim);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-      margin-bottom: 14px;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-plim { color: var(--azul-plim); }
-    .brand-heart { color: var(--rojo-plim); font-size: 1.2rem; animation: pulse 1.4s infinite; }
-
-    /* Imagen de cabecera opcional (puedes poner tu imagen 1000606607.jpg aquí) */
-    .hero-illustration {
-      width: 100%;
-      border-radius: 22px;
-      border: 4px solid #7cb342;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
-      margin-bottom: 16px;
-      overflow: hidden;
-      background: #e8f5e9;
-    }
-
-    .hero-illustration img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    /* Reproductor de Música */
+    /* Barra flotante de música arriba */
     .music-bar {
-      background: #ffffff;
-      border: 2.5px solid #aed581;
-      border-radius: 20px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #7cb342;
+      border-radius: 50px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      position: sticky;
+      top: 8px;
+      z-index: 20;
     }
 
     .music-info {
-      text-align: left;
       flex: 1;
       min-width: 0;
+      text-align: left;
     }
 
     .music-label {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--verde-selva);
-      letter-spacing: 0.6px;
+      color: #2e7d32;
     }
 
     .music-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--texto-cafe);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #3e2723;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -160,79 +75,56 @@
 
     .music-btn {
       background: linear-gradient(135deg, #ff7043, #e53935);
-      color: white;
+      color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 9px 16px;
+      padding: 8px 15px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 10px rgba(229, 57, 53, 0.35);
-      transition: transform 0.15s ease;
+      gap: 5px;
+      box-shadow: 0 3px 8px rgba(229, 57, 53, 0.4);
       flex-shrink: 0;
     }
 
-    .music-btn:active {
-      transform: scale(0.95);
+    /* Tarjeta con tu diseño ilustrado exacto */
+    .poster-card {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      border: 4px solid #8bc34a;
+      background: #f5e6c4;
     }
 
-    /* Título y Nombre del Cumpleañero */
-    .subtitle-top {
+    .poster-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Panel interactivo inferior integrado con la estética Safari */
+    .interactive-panel {
+      background: linear-gradient(180deg, #fbf0d3 0%, #f1d89f 100%);
+      border: 4px solid #7cb342;
+      border-radius: 26px;
+      padding: 16px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .countdown-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #5d4037;
-      margin-bottom: 2px;
-    }
-
-    .child-name {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 3.1rem;
-      font-weight: 700;
-      line-height: 1.05;
-      margin: 4px 0 10px;
-      letter-spacing: 1px;
-      text-shadow: 2px 3px 0px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(0,0,0,0.12);
-    }
-
-    /* Letras multicolor estilo Plim Plim */
-    .l1 { color: #1e88e5; }
-    .l2 { color: #43a047; }
-    .l3 { color: #fbc02d; }
-    .l4 { color: #fb8c00; }
-    .l5 { color: #e53935; }
-    .l6 { color: #1e88e5; }
-    .l7 { color: #43a047; }
-
-    .intro-text {
       font-size: 1rem;
-      font-weight: 700;
-      color: #5d4037;
-      line-height: 1.45;
-      padding: 0 8px;
-      margin-bottom: 18px;
-    }
-
-    /* Cuenta Regresiva */
-    .countdown-box {
-      background: rgba(255, 255, 255, 0.88);
-      border: 3px dashed #7cb342;
-      border-radius: 22px;
-      padding: 14px 10px;
-      margin-bottom: 18px;
-    }
-
-    .countdown-heading {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
-      color: var(--verde-selva);
+      color: #2e7d32;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 10px;
+      letter-spacing: 0.6px;
     }
 
     .countdown-grid {
@@ -241,117 +133,44 @@
       gap: 8px;
     }
 
-    .time-unit {
-      background: linear-gradient(180deg, #558b2f 0%, #33691e 100%);
+    .time-box {
+      background: linear-gradient(180deg, #558b2f 0%, #2e7d32 100%);
       color: #ffffff;
       border-radius: 14px;
-      padding: 10px 4px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      padding: 9px 4px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      border: 2px solid #aed581;
     }
 
-    .time-number {
+    .time-num {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 700;
+      font-size: 1.5rem;
       display: block;
       line-height: 1.1;
     }
 
-    .time-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      opacity: 0.92;
-    }
-
-    /* Detalles del Evento */
-    .details-list {
-      background: rgba(255, 255, 255, 0.9);
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 18px;
-      text-align: left;
-      border: 2px solid #e0c389;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .detail-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .detail-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-      color: white;
-    }
-
-    .icon-date { background: #43a047; }
-    .icon-time { background: #1e88e5; }
-    .icon-place { background: #e53935; }
-
-    .detail-text strong {
-      display: block;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      color: #795548;
-      letter-spacing: 0.4px;
-    }
-
-    .detail-text span {
-      font-size: 1.02rem;
+    .time-lbl {
+      font-size: 0.68rem;
       font-weight: 800;
-      color: #3e2723;
+      text-transform: uppercase;
     }
 
-    /* Banner Confirmar Antes del 15/12 */
-    .deadline-pill {
-      background: #43a047;
-      color: #ffffff;
-      border: 2px dashed #ffffff;
-      outline: 3px solid #43a047;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: inline-block;
-      margin-bottom: 18px;
-    }
-
-    /* Botones de Acción */
-    .actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .btn-action {
+    .btn-link {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       text-decoration: none;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 600;
-      padding: 14px 18px;
+      font-size: 1.05rem;
+      padding: 14px 16px;
       border-radius: 18px;
       color: #ffffff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease;
     }
 
-    .btn-action:active {
+    .btn-link:active {
       transform: scale(0.97);
     }
 
@@ -362,223 +181,110 @@
     .btn-whatsapp {
       background: linear-gradient(135deg, #25d366, #128c7e);
     }
-
-    /* Letreros Safari inferiores ("Juega, Ríe, Comparte") */
-    .closing-phrase {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #4e342e;
-      margin-bottom: 14px;
-    }
-
-    .safari-signs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sign-tag {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 6px 14px;
-      border-radius: 10px;
-      color: #fff;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.18);
-    }
-
-    .sign-1 { background: #8bc34a; transform: rotate(-3deg); color: #2e3b14; }
-    .sign-2 { background: #039be5; transform: rotate(2deg); }
-    .sign-3 { background: #e53935; transform: rotate(-2deg); }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.22); }
-    }
   </style>
 </head>
 <body>
 
-  <div class="foliage-bg"></div>
-
-  <main class="invitation-card">
-    <!-- Logo superior Plim Plim -->
-    <div class="brand-badge">
-      <span class="brand-plim">plim</span>
-      <span class="brand-heart">❤️</span>
-      <span class="brand-plim">plim</span>
-    </div>
-
-    <!--
-      OPCIONAL: Si subes la imagen de portada a tu carpeta con el nombre "portada.jpg",
-      descomenta las siguientes 3 líneas para mostrarla aquí arriba:
-    -->
-    <!--
-    <div class="hero-illustration">
-      <img src="portada.jpg" alt="Leandro 1er Añito Plim Plim Safari">
-    </div>
-    -->
-
+  <div class="phone-wrapper">
     <!-- Reproductor de Música -->
     <div class="music-bar">
       <div class="music-info">
-        <div class="music-label">🎵 Canción del cumple</div>
+        <div class="music-label">🎵 Música del cumple</div>
         <div class="music-title">Si tú tienes muchas ganas de aplaudir</div>
       </div>
-      <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
-        <span id="musicIcon">▶️</span> <span id="musicBtnText">Escuchar</span>
+      <button class="music-btn" onclick="toggleMusic()">
+        <span id="musicIcon">▶️</span> <span id="musicText">Escuchar</span>
       </button>
-      <!-- Coloca el archivo MP3 en la misma carpeta llamado cancion.mp3 -->
       <audio id="bgMusic" src="cancion.mp3" loop preload="auto"></audio>
     </div>
 
-    <!-- Encabezado y Nombre -->
-    <p class="subtitle-top">¡Te invito a celebrar mi primer añito!</p>
-    <h1 class="child-name">
-      <span class="l1">L</span><span class="l2">e</span><span class="l3">a</span><span class="l4">n</span><span class="l5">d</span><span class="l6">r</span><span class="l7">o</span>
-    </h1>
-    <p class="intro-text">
-      Será un día muy especial y me encantaría compartirlo con vos y tu familia.
-    </p>
-
-    <!-- Cuenta Regresiva -->
-    <section class="countdown-box">
-      <div class="countdown-heading">⏳ ¡Falta muy poquito!</div>
-      <div class="countdown-grid">
-        <div class="time-unit">
-          <span class="time-number" id="days">00</span>
-          <span class="time-label">Días</span>
-        </div>
-        <div class="time-unit">
-          <span class="time-number" id="hours">00</span>
-          <span class="time-label">Horas</span>
-        </div>
-        <div class="time-unit">
-          <span class="time-number" id="minutes">00</span>
-          <span class="time-label">Min</span>
-        </div>
-        <div class="time-unit">
-          <span class="time-number" id="seconds">00</span>
-          <span class="time-label">Seg</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Datos del Evento -->
-    <section class="details-list">
-      <div class="detail-item">
-        <div class="detail-icon icon-date">📅</div>
-        <div class="detail-text">
-          <strong>Fecha</strong>
-          <span>Sábado 26 de diciembre de 2026</span>
-        </div>
-      </div>
-
-      <div class="detail-item">
-        <div class="detail-icon icon-time">🕔</div>
-        <div class="detail-text">
-          <strong>Hora</strong>
-          <span>17:00 hs.</span>
-        </div>
-      </div>
-
-      <div class="detail-item">
-        <div class="detail-icon icon-place">📍</div>
-        <div class="detail-text">
-          <strong>Lugar</strong>
-          <span>Quinta Soldepar</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fecha límite de confirmación -->
-    <div class="deadline-pill">
-      💚 Confirmar asistencia antes del 15/12
+    <!-- Diseño Ilustrado Exacto -->
+    <div class="poster-card">
+      <img src="fondo.jpg" alt="Invitación 1er Añito de Leandro - Plim Plim Safari" />
     </div>
 
-    <!-- Botones Interactivos: Ubicación y WhatsApp -->
-    <div class="actions-stack">
+    <!-- Cuenta Regresiva y Botones Interactivos -->
+    <div class="interactive-panel">
+      <div class="countdown-title">⏳ ¡Falta muy poquito para festejar!</div>
+      
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-num" id="days">00</span>
+          <span class="time-lbl">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-lbl">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-lbl">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-lbl">Seg</span>
+        </div>
+      </div>
+
       <a 
         href="https://maps.app.goo.gl/BZZneaxr4rVAhknY8?g_st=ac" 
         target="_blank" 
         rel="noopener noreferrer" 
-        class="btn-action btn-maps"
+        class="btn-link btn-maps"
       >
-        📍 Ver ubicación en Google Maps
+        📍 Cómo llegar (Google Maps)
       </a>
 
       <a 
         href="https://wa.me/595972278062?text=%C2%A1Hola!%20Confirmo%20nuestra%20asistencia%20al%20primer%20a%C3%B1ito%20de%20Leandro%20el%2026%20de%20diciembre.%20%F0%9F%A6%81%F0%9F%8E%89" 
         target="_blank" 
         rel="noopener noreferrer" 
-        class="btn-action btn-whatsapp"
+        class="btn-link btn-whatsapp"
       >
         💬 Confirmar asistencia por WhatsApp
       </a>
     </div>
-
-    <!-- Cierre estilo Safari -->
-    <p class="closing-phrase">¡Te espero con mucha alegría!</p>
-    <div class="safari-signs">
-      <span class="sign-tag sign-1">Juega</span>
-      <span class="sign-tag sign-2">Ríe</span>
-      <span class="sign-tag sign-3">Comparte</span>
-    </div>
-  </main>
+  </div>
 
   <script>
-    // 1. Control del Reproductor de Música
     const audio = document.getElementById('bgMusic');
     const icon = document.getElementById('musicIcon');
-    const btnText = document.getElementById('musicBtnText');
-    let isPlaying = false;
+    const text = document.getElementById('musicText');
+    let playing = false;
 
     function toggleMusic() {
-      if (isPlaying) {
+      if (playing) {
         audio.pause();
         icon.textContent = '▶️';
-        btnText.textContent = 'Escuchar';
+        text.textContent = 'Escuchar';
       } else {
-        audio.play().catch(() => {
-          alert('Asegúrate de colocar el archivo cancion.mp3 en la misma carpeta.');
-        });
+        audio.play();
         icon.textContent = '⏸️';
-        btnText.textContent = 'Pausar';
+        text.textContent = 'Pausar';
       }
-      isPlaying = !isPlaying;
+      playing = !playing;
     }
 
-    // 2. Cuenta Regresiva hacia el 26 de diciembre de 2026 a las 17:00 hs (Hora Paraguay UTC-3)
-    const eventDate = new Date('2026-12-26T17:00:00-03:00').getTime();
+    // Cuenta regresiva al 26 de diciembre de 2026 a las 17:00 hs (Paraguay UTC-3)
+    const targetDate = new Date('2026-12-26T17:00:00-03:00').getTime();
 
-    function updateCountdown() {
+    function updateTimer() {
       const now = new Date().getTime();
-      const distance = eventDate - now;
+      const diff = targetDate - now;
 
-      if (distance <= 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
-        document.querySelector('.countdown-heading').textContent = '🎉 ¡Hoy celebramos el 1er añito de Leandro!';
+      if (diff <= 0) {
+        document.querySelector('.countdown-title').textContent = '🎉 ¡Hoy es el gran día de Leandro!';
         return;
       }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById('days').textContent = String(days).padStart(2, '0');
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    updateTimer();
+    setInterval(updateTimer, 1000);
   </script>
 </body>
 </html>
