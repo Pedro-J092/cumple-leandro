@@ -17,12 +17,12 @@
 
     body {
       font-family: 'Nunito', sans-serif;
-      background: radial-gradient(circle at top, #2e7d32 0%, #1b4d20 100%);
+      background: #f5e6c4;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 10px;
+      padding: 0;
       overflow-x: hidden;
     }
 
@@ -51,37 +51,37 @@
       100% { transform: translateY(105vh) translateX(-20px) rotate(360deg); opacity: 0; }
     }
 
-    /* Contenedor principal */
+    /* Contenedor principal de borde a borde */
     .phone-wrapper {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 0;
       padding-bottom: 95px;
+      background: #f5e6c4;
       animation: entranceZoom 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes entranceZoom {
-      0% { opacity: 0; transform: scale(0.92) translateY(20px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     /* Barra flotante de música */
     .music-bar {
-      background: rgba(255, 255, 255, 0.96);
-      border: 3px solid #7cb342;
-      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 3px solid #7cb342;
       padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
       position: sticky;
-      top: 8px;
+      top: 0;
       z-index: 20;
     }
 
@@ -111,32 +111,38 @@
       animation: none;
     }
 
-    /* Tarjeta ilustrada */
+    /* Tarjeta ilustrada sin marco verde (pantalla completa) */
     .poster-card {
       position: relative;
       width: 100%;
-      border-radius: 26px;
+      border-radius: 0;
       overflow: hidden;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-      border: 4px solid #8bc34a;
+      border: none;
+      box-shadow: none;
       background: #f5e6c4;
-      animation: cardFloat 4.5s ease-in-out infinite;
     }
 
-    @keyframes cardFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    .poster-card img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
-    .poster-card img { width: 100%; height: auto; display: block; }
+    /* Secciones inferiores integradas al fondo crema */
+    .bottom-content {
+      padding: 16px 14px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
     /* Tarjeta de Dedicatoria */
     .dedication-card {
       background: linear-gradient(180deg, #fffdf7 0%, #fbf0d3 100%);
-      border: 4px solid #8bc34a;
+      border: 3px solid #8bc34a;
       border-radius: 24px;
       padding: 20px 18px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
       text-align: center;
       position: relative;
     }
@@ -178,10 +184,10 @@
     /* Panel interactivo inferior */
     .interactive-panel {
       background: linear-gradient(180deg, #fbf0d3 0%, #f1d89f 100%);
-      border: 4px solid #7cb342;
+      border: 3px solid #7cb342;
       border-radius: 26px;
       padding: 16px 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -266,7 +272,7 @@
     /* Wichi Wi volando por arriba */
     .wichi-sky-track {
       position: fixed;
-      top: 66px;
+      top: 56px;
       left: 0;
       width: 100%;
       height: 85px;
@@ -483,73 +489,75 @@
       <audio id="bgMusic" src="cancion.mp3" loop preload="auto"></audio>
     </div>
 
-    <!-- Diseño Ilustrado Exacto -->
+    <!-- Diseño Ilustrado Pantalla Completa (sin marco) -->
     <div class="poster-card">
       <img src="fondo.jpg" alt="Invitación 1er Añito de Leandro - Plim Plim Safari" />
     </div>
 
-    <!-- Dedicatoria Personalizada -->
-    <div class="dedication-card">
-      <span class="dedication-icon">👐🌍👣</span>
-      <p class="dedication-poem">
-        “<strong>Manos pequeñas</strong>, el mundo es tuyo,<br>
-        abrázalo fuerte.<br>
-        <strong>Pies pequeños</strong> con muchos kilómetros por delante,<br>
-        ve despacio, míralo todo.<br>
-        Me veo en ti, tú en mí.<br>
-        <strong>Corazón pequeño</strong>, báilalo todo<br>
-        para que los altibajos no te derriben.<br>
-        <strong>Sueño pequeño</strong>, crece alto.”
-      </p>
-      <div class="dedication-divider"></div>
-      <div class="dedication-sign">❤️ ¡Feliz 1er añito, Leandro! ❤️</div>
-    </div>
-
-    <!-- Cuenta Regresiva y Botones Interactivos -->
-    <div class="interactive-panel">
-      <div class="countdown-title">⏳ ¡Falta muy poquito para festejar!</div>
-      
-      <div class="countdown-grid">
-        <div class="time-box">
-          <span class="time-num" id="days">00</span>
-          <span class="time-lbl">Días</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="hours">00</span>
-          <span class="time-lbl">Horas</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="minutes">00</span>
-          <span class="time-lbl">Min</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="seconds">00</span>
-          <span class="time-lbl">Seg</span>
-        </div>
+    <div class="bottom-content">
+      <!-- Dedicatoria Personalizada -->
+      <div class="dedication-card">
+        <span class="dedication-icon">👐🌍👣</span>
+        <p class="dedication-poem">
+          “<strong>Manos pequeñas</strong>, el mundo es tuyo,<br>
+          abrázalo fuerte.<br>
+          <strong>Pies pequeños</strong> con muchos kilómetros por delante,<br>
+          ve despacio, míralo todo.<br>
+          Me veo en ti, tú en mí.<br>
+          <strong>Corazón pequeño</strong>, báilalo todo<br>
+          para que los altibajos no te derriben.<br>
+          <strong>Sueño pequeño</strong>, crece alto.”
+        </p>
+        <div class="dedication-divider"></div>
+        <div class="dedication-sign">❤️ ¡Feliz 1er añito, Leandro! ❤️</div>
       </div>
 
-      <a 
-        href="https://maps.app.goo.gl/BZZneaxr4rVAhknY8?g_st=ac" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        class="btn-link btn-maps"
-        onclick="launchConfetti(event)"
-      >
-        📍 Cómo llegar (Google Maps)
-      </a>
+      <!-- Cuenta Regresiva y Botones Interactivos -->
+      <div class="interactive-panel">
+        <div class="countdown-title">⏳ ¡Falta muy poquito para festejar!</div>
+        
+        <div class="countdown-grid">
+          <div class="time-box">
+            <span class="time-num" id="days">00</span>
+            <span class="time-lbl">Días</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="hours">00</span>
+            <span class="time-lbl">Horas</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="minutes">00</span>
+            <span class="time-lbl">Min</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="seconds">00</span>
+            <span class="time-lbl">Seg</span>
+          </div>
+        </div>
 
-      <!-- Pregunta y Botón de Confirmación -->
-      <div class="rsvp-section">
-        <p class="rsvp-question">🎉 ¿Podrás asistir?</p>
         <a 
-          href="https://wa.me/595972278062?text=%C2%A1Hola!%20Confirmo%20nuestra%20asistencia%20al%20primer%20a%C3%B1ito%20de%20Leandro%20el%2026%20de%20diciembre.%20%F0%9F%A6%81%F0%9F%8E%89" 
+          href="https://maps.app.goo.gl/BZZneaxr4rVAhknY8?g_st=ac" 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="btn-link btn-whatsapp"
+          class="btn-link btn-maps"
           onclick="launchConfetti(event)"
         >
-          💬 Confirmar asistencia
+          📍 Cómo llegar (Google Maps)
         </a>
+
+        <!-- Pregunta y Botón de Confirmación -->
+        <div class="rsvp-section">
+          <p class="rsvp-question">🎉 ¿Podrás asistir?</p>
+          <a 
+            href="https://wa.me/595972278062?text=%C2%A1Hola!%20Confirmo%20nuestra%20asistencia%20al%20primer%20a%C3%B1ito%20de%20Leandro%20el%2026%20de%20diciembre.%20%F0%9F%A6%81%F0%9F%8E%89" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="btn-link btn-whatsapp"
+            onclick="launchConfetti(event)"
+          >
+            💬 Confirmar asistencia
+          </a>
+        </div>
       </div>
     </div>
   </div>
