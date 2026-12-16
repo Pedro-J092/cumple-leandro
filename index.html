@@ -70,29 +70,53 @@
       100% { opacity: 1; transform: scale(1); }
     }
 
-    /* Barra flotante de música */
+    /* Barra flotante de música con textura de madera Safari */
     .music-bar {
-      background: rgba(255, 255, 255, 0.95);
-      border-bottom: 3px solid #7cb342;
-      padding: 8px 14px;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          rgba(93, 64, 55, 0.14) 0px,
+          rgba(93, 64, 55, 0.14) 2px,
+          transparent 2px,
+          transparent 11px
+        ),
+        linear-gradient(180deg, #d7a461 0%, #c18742 52%, #a86e2d 100%);
+      border-top: 3px solid #e6be8a;
+      border-bottom: 4px solid #6d4c41;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 5px 15px rgba(62, 39, 35, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
     .music-info { flex: 1; min-width: 0; text-align: left; }
-    .music-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: #2e7d32; }
-    .music-title { font-size: 0.85rem; font-weight: 800; color: #3e2723; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .music-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #fff59d;
+      text-shadow: 0 1px 2px rgba(62, 39, 35, 0.75);
+      letter-spacing: 0.4px;
+    }
+    .music-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(62, 39, 35, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .music-btn {
       background: linear-gradient(135deg, #ff7043, #e53935);
       color: #fff;
-      border: none;
+      border: 2px solid #ffcc80;
       border-radius: 999px;
       padding: 8px 15px;
       font-family: 'Fredoka', sans-serif;
@@ -101,13 +125,14 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 3px 8px rgba(229, 57, 53, 0.4);
+      box-shadow: 0 3px 8px rgba(62, 39, 35, 0.45);
       flex-shrink: 0;
       animation: gentlePulse 2s infinite;
     }
 
     .music-btn.playing {
       background: linear-gradient(135deg, #43a047, #2e7d32);
+      border-color: #c5e1a5;
       animation: none;
     }
 
@@ -272,7 +297,7 @@
     /* Wichi Wi volando por arriba */
     .wichi-sky-track {
       position: fixed;
-      top: 56px;
+      top: 58px;
       left: 0;
       width: 100%;
       height: 85px;
@@ -477,7 +502,7 @@
   </div>
 
   <div class="phone-wrapper">
-    <!-- Reproductor de Música -->
+    <!-- Reproductor de Música con Fondo de Madera -->
     <div class="music-bar">
       <div class="music-info">
         <div class="music-label">🎵 Música del cumple</div>
